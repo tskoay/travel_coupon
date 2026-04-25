@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderJoy - Exclusive Travel Coupons & Deals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --teal: #1B5B6E;
+      --teal-dark: #144552;
+      --teal-light: #2A7A8A;
+      --sand: #C8784A;
+      --sand-light: #D4916A;
+      --gold: #D4A84B;
+      --cream: #FAF7F2;
+      --white: #ffffff;
+      --charcoal: #2C2C2C;
+      --text: #3d3d3d;
+      --text-muted: #6e6e6e;
+      --gray: #f0eeeb;
+      --radius: 8px;
+      --radius-lg: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background: var(--cream);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--teal);
+      color: var(--white);
+      text-align: center;
+      padding: 0.625rem;
+      font-size: 0.85rem;
+    }
+
+    .top-bar a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-bar a:hover { text-decoration: underline; }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-mark svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--white);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--charcoal);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-btn {
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .nav-btn-outline {
+      background: transparent;
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+    }
+
+    .nav-btn-outline:hover {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .nav-btn-primary {
+      background: var(--sand);
+      color: var(--white);
+    }
+
+    .nav-btn-primary:hover {
+      background: var(--sand-light);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 50%, var(--teal-light) 100%);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: url('https://picsum.photos/seed/tropical-resort/1920/1080') center/cover no-repeat;
+      opacity: 0.25;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(212, 168, 75, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(200, 120, 74, 0.1) 0%, transparent 40%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-text { color: var(--white); }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.75rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--sand);
+      color: var(--white);
+      padding: 0.875rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--sand-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 0.875rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .stat-item {
+      text-align: left;
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card-tag {
+      background: var(--teal);
+      color: var(--white);
+      padding: 0.375rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .hero-card-discount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--sand);
+    }
+
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card-code {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--cream);
+      padding: 0.875rem 1rem;
+      border-radius: var(--radius);
+      border: 1px dashed var(--gold);
+    }
+
+    .code-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .code-value {
+      font-family: 'DM Sans', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    /* CATEGORIES */
+    .categories {
+      padding: 5rem 0;
+      background: var(--white);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header-left {
+      max-width: 420px;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--sand);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .section-link {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.2s;
+    }
+
+    .section-link:hover { gap: 0.75rem; }
+
+    .category-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .category-tab {
+      padding: 0.625rem 1.25rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--gray);
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .category-tab:hover,
+    .category-tab.active {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .destination-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .destination-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .destination-card:hover img { transform: scale(1.08); }
+
+    .destination-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 50%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+
+    .destination-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .destination-country {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .destination-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--white);
+      padding: 0.375rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .destination-count {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--sand);
+      color: var(--white);
+      padding: 0.375rem 0.75rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* EXPERIENCE SECTION */
+    .experience {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .experience-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: all 0.3s;
+    }
+
+    .experience-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .experience-image {
+      height: 200px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .experience-icon {
+      position: absolute;
+      bottom: -20px;
+      left: 1.5rem;
+      width: 48px;
+      height: 48px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .experience-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--teal);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .experience-content {
+      padding: 1.75rem;
+    }
+
+    .experience-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .experience-content p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* COUPONS */
+    .coupons {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .coupon-card {
+      background: var(--white);
+      border: 1px solid var(--gray);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .coupon-card:hover {
+      border-color: var(--sand);
+      box-shadow: 0 15px 40px -15px rgba(200, 120, 74, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .coupon-image {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--gray) 100%);
+      overflow: hidden;
+    }
+
+    .coupon-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .coupon-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--sand);
+      color: var(--white);
+      padding: 0.375rem 0.875rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .coupon-partner {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: var(--white);
+      padding: 0.375rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    .coupon-content {
+      padding: 1.5rem;
+    }
+
+    .coupon-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .coupon-content p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .coupon-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--gray);
+    }
+
+    .coupon-code {
+      font-family: 'DM Sans', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--cream);
+      padding: 0.375rem 0.875rem;
+      border-radius: var(--radius);
+      border: 1px dashed var(--gold);
+    }
+
+    .coupon-cta {
+      background: var(--teal);
+      color: var(--white);
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .coupon-cta:hover { background: var(--teal-dark); }
+
+    /* PROMO BANNER */
+    .promo-banner {
+      background: var(--teal);
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212, 168, 75, 0.2) 0%, transparent 60%);
+    }
+
+    .promo-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .promo-text { color: var(--white); }
+
+    .promo-text .section-tag { color: var(--gold); }
+
+    .promo-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .promo-text p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .promo-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .promo-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .promo-feature-icon {
+      width: 28px;
+      height: 28px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-feature-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--gold);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .promo-image {
+      position: relative;
+    }
+
+    .promo-image-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .promo-image-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .promo-stats-card {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--white);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .stats-card-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .stats-card-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .testimonial-rating {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-rating svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--gold);
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      color: var(--charcoal);
+      font-size: 0.95rem;
+    }
+
+    .testimonial-location {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      padding: 5rem 0;
+      background: var(--white);
+    }
+
+    .newsletter-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .newsletter-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+    }
+
+    .newsletter-text p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 0.875rem 1.25rem;
+      border: 1.5px solid var(--gray);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      background: var(--cream);
+      transition: border-color 0.2s;
+    }
+
+    .newsletter-input:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .newsletter-input::placeholder { color: var(--text-muted); }
+
+    .newsletter-btn {
+      background: var(--sand);
+      color: var(--white);
+      padding: 0.875rem 1.75rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .newsletter-btn:hover { background: var(--sand-light); }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-since {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sand);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-col a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+    }
+
+    .footer-copy {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .footer-social a:hover { background: var(--sand); }
+
+    .footer-social svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--white);
+    }
+
+    /* MOBILE */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .destination-grid { grid-template-columns: repeat(2, 1fr); }
+      .experience-grid { grid-template-columns: repeat(2, 1fr); }
+      .coupon-grid { grid-template-columns: repeat(2, 1fr); }
+      .promo-content { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .top-bar { font-size: 0.8rem; padding: 0.5rem; }
+      .destination-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .category-tabs { gap: 0.375rem; }
+      .category-tab { padding: 0.5rem 1rem; font-size: 0.8rem; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .coupon-grid { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .newsletter-inner { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  Summer escapes from $89 — <a href="#coupons">View all offers</a>
+</div>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <span class="logo-text">WanderJoy</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#coupons">Coupons</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-btn nav-btn-outline">Sign up</button>
+      <button class="nav-btn nav-btn-primary">Log in</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-pattern"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <div class="hero-tag">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Premium travel rewards
+      </div>
+      <h1>Your journey<br>begins with<br>saving more</h1>
+      <p>Exclusive coupons and member-only deals across flights, hotels, and experiences. Travel better for less with WanderJoy.</p>
+      <div class="hero-actions">
+        <a href="#coupons" class="btn-primary">
+          Explore deals
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#about" class="btn-secondary">How it works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-value">50K+</div>
+          <div class="stat-label">Happy members</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">2,400+</div>
+          <div class="stat-label">Active coupons</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">$6.8M</div>
+          <div class="stat-label">Saved this year</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <span class="hero-card-tag">Trending</span>
+        <span class="hero-card-discount">30% OFF</span>
+      </div>
+      <h3>Maldives Resort Collection</h3>
+      <p>Exclusive packages with water villas, all meals, and transfers included.</p>
+      <div class="hero-card-code">
+        <span class="code-label">Use code</span>
+        <span class="code-value">WANDER30</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="destinations">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-tag">Explore getaways</div>
+        <h2>Find your perfect escape</h2>
+        <p>Curated destinations with exclusive member savings.</p>
+      </div>
+      <a href="#" class="section-link">
+        View all destinations
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="category-tabs">
+      <button class="category-tab active">Beach & Sun</button>
+      <button class="category-tab">Ski & Snow</button>
+      <button class="category-tab">Family</button>
+      <button class="category-tab">Romantic</button>
+      <button class="category-tab">Luxury</button>
+    </div>
+    <div class="destination-grid">
+      <div class="destination-card">
+        <img src="https://picsum.photos/seed/maldives-beach/600/800" alt="Maldives">
+        <div class="destination-badge">Exclusive</div>
+        <div class="destination-overlay">
+          <div class="destination-name">Maldives</div>
+          <div class="destination-country">Indian Ocean</div>
+        </div>
+        <div class="destination-count">89 deals</div>
+      </div>
+      <div class="destination-card">
+        <img src="https://picsum.photos/seed/bali-temple/600/800" alt="Bali">
+        <div class="destination-overlay">
+          <div class="destination-name">Bali</div>
+          <div class="destination-country">Indonesia</div>
+        </div>
+        <div class="destination-count">76 deals</div>
+      </div>
+      <div class="destination-card">
+        <img src="https://picsum.photos/seed/thailand-beach/600/800" alt="Phuket">
+        <div class="destination-overlay">
+          <div class="destination-name">Phuket</div>
+          <div class="destination-country">Thailand</div>
+        </div>
+        <div class="destination-count">64 deals</div>
+      </div>
+      <div class="destination-card">
+        <img src="https://picsum.photos/seed/japan-ski/600/800" alt="Hokkaido">
+        <div class="destination-badge">Winter</div>
+        <div class="destination-overlay">
+          <div class="destination-name">Hokkaido</div>
+          <div class="destination-country">Japan</div>
+        </div>
+        <div class="destination-count">52 deals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-tag">The WanderJoy difference</div>
+        <h2>More than just savings</h2>
+        <p>We curate experiences that transform how you travel.</p>
+      </div>
+    </div>
+    <div class="experience-grid">
+      <div class="experience-card">
+        <div class="experience-image">
+          <img src="https://picsum.photos/seed/verified-deals/600/400" alt="Verified deals">
+          <div class="experience-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+        </div>
+        <div class="experience-content">
+          <h3>Verified savings</h3>
+          <p>Every coupon is tested by our team before publication. No expired codes, no hidden conditions.</p>
+        </div>
+      </div>
+      <div class="experience-card">
+        <div class="experience-image">
+          <img src="https://picsum.photos/seed/premium-partners/600/400" alt="Premium partners">
+          <div class="experience-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+        </div>
+        <div class="experience-content">
+          <h3>Premium partners</h3>
+          <p>We work exclusively with trusted brands. Your perks are real, not promotional gimmicks.</p>
+        </div>
+      </div>
+      <div class="experience-card">
+        <div class="experience-image">
+          <img src="https://picsum.photos/seed/instant-reward/600/400" alt="Instant rewards">
+          <div class="experience-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+        </div>
+        <div class="experience-content">
+          <h3>Instant rewards</h3>
+          <p>Copy codes with one click. Apply at checkout and see savings immediately on your booking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coupons" id="coupons">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-tag">Featured offers</div>
+        <h2>Handpicked deals for you</h2>
+        <p>Top-rated coupons from trusted travel partners, updated daily.</p>
+      </div>
+      <a href="#" class="section-link">
+        View all coupons
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="coupon-grid">
+      <div class="coupon-card">
+        <div class="coupon-image">
+          <img src="https://picsum.photos/seed/flight-partner/600/400" alt="SkyRoutes">
+          <div class="coupon-badge">25% OFF</div>
+          <div class="coupon-partner">SkyRoutes</div>
+        </div>
+        <div class="coupon-content">
+          <h3>International flights</h3>
+          <p>Reduced rates on economy and business class to Europe, Asia, and beyond.</p>
+          <div class="coupon-footer">
+            <span class="coupon-code">SKY25OFF</span>
+            <button class="coupon-cta">Claim offer</button>
+          </div>
+        </div>
+      </div>
+      <div class="coupon-card">
+        <div class="coupon-image">
+          <img src="https://picsum.photos/seed/hotel-chain/600/400" alt="Stellar Hotels">
+          <div class="coupon-badge">30% OFF</div>
+          <div class="coupon-partner">Stellar Hotels</div>
+        </div>
+        <div class="coupon-content">
+          <h3>Luxury city stays</h3>
+          <p>Premium accommodations in major cities with breakfast and late checkout included.</p>
+          <div class="coupon-footer">
+            <span class="coupon-code">STELLAR30</span>
+            <button class="coupon-cta">Claim offer</button>
+          </div>
+        </div>
+      </div>
+      <div class="coupon-card">
+        <div class="coupon-image">
+          <img src="https://picsum.photos/seed/tour-operator/600/400" alt="WanderTours">
+          <div class="coupon-badge">20% OFF</div>
+          <div class="coupon-partner">WanderTours</div>
+        </div>
+        <div class="coupon-content">
+          <h3>Guided experiences</h3>
+          <p>Small group tours, skip-the-line access, and local expert guides in 60+ destinations.</p>
+          <div class="coupon-footer">
+            <span class="coupon-code">EXPLORE20</span>
+            <button class="coupon-cta">Claim offer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promo-banner">
+  <div class="container promo-content">
+    <div class="promo-text">
+      <div class="section-tag">Members only</div>
+      <h2>Unlock up to 40% off on every booking</h2>
+      <p>Join our community of smart travelers who save on every trip. From flights to hotels and experiences, your journey costs less with WanderJoy.</p>
+      <div class="promo-features">
+        <div class="promo-feature">
+          <div class="promo-feature-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Verified working codes, updated daily</span>
+        </div>
+        <div class="promo-feature">
+          <div class="promo-feature-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Exclusive partner rates not available elsewhere</span>
+        </div>
+        <div class="promo-feature">
+          <div class="promo-feature-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Instant redemption at checkout</span>
+        </div>
+      </div>
+    </div>
+    <div class="promo-image">
+      <div class="promo-image-main">
+        <img src="https://picsum.photos/seed/luxury-traveler/800/600" alt="Luxury travel">
+      </div>
+      <div class="promo-stats-card">
+        <div class="stats-card-value">$420</div>
+        <div class="stats-card-label">Average member savings</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-tag">What members say</div>
+        <h2>Trusted by travelers</h2>
+      </div>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-rating">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Saved over $800 on our honeymoon to the Maldives. The coupons actually worked and the booking process was seamless."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SL</div>
+          <div>
+            <div class="testimonial-name">Sarah Lim</div>
+            <div class="testimonial-location">Singapore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-rating">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"The ski package to Hokkaido was incredible value. Already planning my next trip with WanderJoy."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MT</div>
+          <div>
+            <div class="testimonial-name">Marcus Tan</div>
+            <div class="testimonial-location">Kuala Lumpur</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-rating">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Family travel just got cheaper. The kids club discounts alone saved us enough for an extra excursion."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AJ</div>
+          <div>
+            <div class="testimonial-name">Aisha Johari</div>
+            <div class="testimonial-location">Jakarta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container newsletter-inner">
+    <div class="newsletter-text">
+      <h2>Get exclusive deals delivered</h2>
+      <p>Join 50,000+ smart travelers who receive weekly curated offers. No spam, just real savings.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Welcome to WanderJoy!');">
+      <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+      <button type="submit" class="newsletter-btn">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>WanderJoy</h3>
+        <p>Your companion for smarter travel. We curate the best deals so you can focus on making memories.</p>
+        <div class="footer-since">Since 2024</div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Cookie policy</a></li>
+          <li><a href="#">Affiliates</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">2026 WanderJoy. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
